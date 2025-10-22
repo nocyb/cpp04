@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:15:16 by njung             #+#    #+#             */
-/*   Updated: 2025/10/22 16:19:58 by njung            ###   ########.fr       */
+/*   Updated: 2025/10/22 16:25:12 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ Animal::Animal() : type("Default")
 
 Animal::Animal(std::string type) : type(type)
 {
-    std::cout << "Constructor called for" << type << std::endl;
+    std::cout << "Constructor called for " << type << std::endl;
 }
 
 Animal::Animal(const Animal& other)
