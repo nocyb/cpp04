@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:24:35 by njung             #+#    #+#             */
-/*   Updated: 2025/10/22 16:34:41 by njung            ###   ########.fr       */
+/*   Updated: 2025/10/27 14:14:40 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,14 @@ Cat& Cat::operator=(const Cat& other)
 Cat::~Cat()
 {
     std::cout << "Cat destructor called for " << type << std::endl;
+}
+
+const std::string& Cat::getType() const
+{
+    return this->type;
+}
+
+void Cat::makeSound() const
+{
+    std::cout << "MEOOOOWWWWW" << std::endl;
 }

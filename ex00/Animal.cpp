@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:15:16 by njung             #+#    #+#             */
-/*   Updated: 2025/10/22 16:25:12 by njung            ###   ########.fr       */
+/*   Updated: 2025/10/27 14:14:33 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,13 @@ Animal& Animal::operator=(const Animal& other)
 Animal::~Animal()
 {
     std::cout << "Destructor called for " << type << std::endl;
+}
+const std::string& Animal::getType() const
+{
+    return this->type;
+}
+
+void Animal::makeSound() const
+{
+    std::cout << "Who's that pokemon?" << std::endl;
 }

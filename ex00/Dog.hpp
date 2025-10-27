@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:28:35 by njung             #+#    #+#             */
-/*   Updated: 2025/10/22 16:30:40 by njung            ###   ########.fr       */
+/*   Updated: 2025/10/27 14:14:20 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 #include "Animal.hpp"
 
-class Dog
+class Dog : public Animal
 {
     public:
     Dog();
@@ -23,6 +23,8 @@ class Dog
     Dog(const Dog& other);
     Dog& operator=(const Dog& other);
     ~Dog();
+    const std::string &getType() const;
+    void makeSound() const;
 
     private:
     std::string type;

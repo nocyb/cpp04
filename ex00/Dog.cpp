@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:28:27 by njung             #+#    #+#             */
-/*   Updated: 2025/10/22 16:36:36 by njung            ###   ########.fr       */
+/*   Updated: 2025/10/27 14:14:36 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,14 @@ Dog& Dog::operator=(const Dog& other)
 Dog::~Dog()
 {
     std::cout << "Dog destructor called for " << type << std::endl;
+}
+
+const std::string& Dog::getType() const
+{
+    return this->type;
+}
+
+void Dog::makeSound() const
+{
+    std::cout << "WAAAAAAAAAAAAAAAAAF WAAAAF" << std::endl;
 }

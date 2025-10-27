@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:11:33 by njung             #+#    #+#             */
-/*   Updated: 2025/10/22 16:19:57 by njung            ###   ########.fr       */
+/*   Updated: 2025/10/27 14:50:11 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,9 @@ class Animal
     Animal(std::string type);
     Animal(const Animal& other);
     Animal& operator=(const Animal& other);
-    ~Animal();
+    virtual ~Animal();
+    const std::string &getType() const;
+    virtual void makeSound() const;
 
     protected:
     std::string type;  
