@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 15:39:00 by njung             #+#    #+#             */
-/*   Updated: 2025/10/27 18:37:38 by njung            ###   ########.fr       */
+/*   Updated: 2025/11/07 14:12:47 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 #define BRAIN_HPP
 
 #include "Animal.hpp"
-#include "Dog.hpp"
-#include "Cat.hpp"
 
 class Brain
 {
@@ -24,6 +22,8 @@ class Brain
     Brain(const Brain& other);
     Brain& operator=(const Brain& other);
     ~Brain();
+    void setIdea(int index, const std::string &idea);
+    const std::string &getIdea(int index) const;
     
     private:
     std::string ideas[100];

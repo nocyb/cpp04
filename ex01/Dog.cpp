@@ -6,25 +6,30 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:28:27 by njung             #+#    #+#             */
-/*   Updated: 2025/10/27 16:36:17 by njung            ###   ########.fr       */
+/*   Updated: 2025/11/07 14:11:45 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Dog.hpp"
 
-Dog::Dog() : type("Dog")
+Dog::Dog()
 {
     std::cout << "Dog default constructor called" << std::endl;
+    this->_brain = new Brain();
+    this->type = "Dog";
 }
-Dog::Dog(std::string type) : type(type)
+Dog::Dog(std::string type)
 {
     std::cout << "Dog default constructor called for " << type << std::endl;
+    this->_brain = new Brain();
+    this->type = "Dog";
 }
 
 Dog::Dog(const Dog& other)
 {
-    *this = other;
     std::cout << "Dog copy constructor called for " << other.type << std::endl;
+    this->_brain = new Brain(*other._brain);
+    this->type = other.type;
 }
 
 Dog& Dog::operator=(const Dog& other)
@@ -33,6 +38,7 @@ Dog& Dog::operator=(const Dog& other)
     if (this != &other)
     {
         type = other.type;
+        *this->_brain = *other._brain;
     }
     return *this;
 }
@@ -40,6 +46,7 @@ Dog& Dog::operator=(const Dog& other)
 Dog::~Dog()
 {
     std::cout << "Dog destructor called for " << type << std::endl;
+    delete this->_brain;
 }
 
 const std::string& Dog::getType() const
@@ -50,4 +57,8 @@ const std::string& Dog::getType() const
 void Dog::makeSound() const
 {
     std::cout << "WAAAAAAAAAAAAAAAAAF WAAAAF" << std::endl;
+}
+
+Brain* Dog::getBrain() const {
+    return this->_brain;
 }

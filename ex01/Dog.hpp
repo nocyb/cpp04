@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:28:35 by njung             #+#    #+#             */
-/*   Updated: 2025/10/27 14:14:20 by njung            ###   ########.fr       */
+/*   Updated: 2025/11/07 14:08:54 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #define DOG_HPP
 
 #include "Animal.hpp"
+#include "Brain.hpp"
 
 class Dog : public Animal
 {
@@ -25,9 +26,10 @@ class Dog : public Animal
     ~Dog();
     const std::string &getType() const;
     void makeSound() const;
+    Brain* getBrain() const;
 
     private:
-    std::string type;
+    Brain* _brain;
 };
 
 #endif

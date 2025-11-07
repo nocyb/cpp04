@@ -6,26 +6,31 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/22 16:24:35 by njung             #+#    #+#             */
-/*   Updated: 2025/10/27 14:14:40 by njung            ###   ########.fr       */
+/*   Updated: 2025/11/07 14:11:04 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Cat.hpp"
 
-Cat::Cat() : type("Cat")
+Cat::Cat()
 {
     std::cout << "Default cat constructor called" << std::endl;
+    this->_brain = new Brain();
+    this->type = "Cat";
 }
 
-Cat::Cat(std::string type) : type(type)
+Cat::Cat(std::string type)
 {
     std::cout << "Cat constructor called for " << type << std::endl;
+    this->_brain = new Brain();
+    this->type = "Cat";
 }
 
 Cat::Cat(const Cat& other)
 {
-    *this = other;
     std::cout << "Cat copy constructor called for " << other.type << std::endl;
+    this->_brain = new Brain(*other._brain);
+    this->type = other.type;
 }
 
 Cat& Cat::operator=(const Cat& other)
@@ -34,6 +39,7 @@ Cat& Cat::operator=(const Cat& other)
     if (this != &other)
     {
         type = other.type;
+        *this->_brain = *other._brain;
     }
     return *this;
 }
@@ -41,6 +47,7 @@ Cat& Cat::operator=(const Cat& other)
 Cat::~Cat()
 {
     std::cout << "Cat destructor called for " << type << std::endl;
+    delete this->_brain;
 }
 
 const std::string& Cat::getType() const
@@ -51,4 +58,8 @@ const std::string& Cat::getType() const
 void Cat::makeSound() const
 {
     std::cout << "MEOOOOWWWWW" << std::endl;
+}
+
+Brain* Cat::getBrain() const {
+    return this->_brain;
 }

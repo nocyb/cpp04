@@ -1,49 +1,37 @@
 #include "Animal.hpp"
 #include "Dog.hpp"
 #include "Cat.hpp"
-#include "WrongAnimal.hpp"
+#include "Brain.hpp"
 
 int main() {
-    std::cout << "------ Real Animals ------" << std::endl;
-    const Animal* meta = new Animal();
     const Animal* j = new Dog();
     const Animal* i = new Cat();
 
-    std::cout << std::endl << "--- Types ---" << std::endl;
-    std::cout << "j is a " << j->getType() << std::endl;
-    std::cout << "i is a " << i->getType() << std::endl;
-    std::cout << "meta is a " << meta->getType() << std::endl;
-
-    std::cout << std::endl << "--- Sounds ---" << std::endl;
-    i->makeSound();
-    j->makeSound();
-    meta->makeSound();
-
-    std::cout << std::endl << "--- Deleting all ---" << std::endl;
-    delete i;
     delete j;
-    delete meta;
+    delete i;
 
-    std::cout << std::endl << "------ Wrong Animals ------" << std::endl;
-    const WrongAnimal* wrongMeta = new WrongAnimal();
-    const WrongAnimal* wrongCat = new WrongCat();
+    Dog basic;
+    {
+        Dog tmp = basic;
+    }
 
-    std::cout << std::endl << "--- Types ---" << std::endl;
-    std::cout << "wrongMeta is a " << wrongMeta->getType() << std::endl;
-    std::cout << "wrongCat is a " << wrongCat->getType() << std::endl;
+    Cat kitty;
+    kitty.getBrain()->setIdea(0, "Play with yarn");
+    Cat copycat = kitty;
+    kitty.getBrain()->setIdea(0, "Sleep");
+    std::cout << "Kitty idea: " << kitty.getBrain()->getIdea(0) << std::endl;
+    std::cout << "Copycat idea: " << copycat.getBrain()->getIdea(0) << std::endl;
 
-    std::cout << std::endl << "--- Sounds ---" << std::endl;
-    wrongMeta->makeSound();
-    wrongCat->makeSound();
+    const Animal* animals[4];
+    for (int k = 0; k < 4; ++k) {
+        if (k % 2 == 0)
+            animals[k] = new Dog();
+        else
+            animals[k] = new Cat();
+    }
 
-    std::cout << std::endl << "--- Deleting all ---" << std::endl;
-    delete wrongCat;
-    delete wrongMeta;
+    for (int k = 0; k < 4; ++k)
+        delete animals[k];
 
-    std::cout << std::endl << "------ Direct WrongCat object ------" << std::endl;
-    WrongCat wc;
-    wc.makeSound();
-
-    std::cout << std::endl << "------ End of tests ------" << std::endl;
     return 0;
 }

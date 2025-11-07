@@ -6,7 +6,7 @@
 /*   By: njung <njung@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/27 15:43:18 by njung             #+#    #+#             */
-/*   Updated: 2025/10/27 16:36:33 by njung            ###   ########.fr       */
+/*   Updated: 2025/11/07 13:56:53 by njung            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,4 +39,16 @@ Brain& Brain::operator=(const Brain& other)
 Brain::~Brain()
 {
     std::cout << "Brain destructor called" << std::endl;
+}
+
+void Brain::setIdea(int index, const std::string &idea) {
+    if (index >= 0 && index < 100)
+        this->ideas[index] = idea;
+}
+
+const std::string &Brain::getIdea(int index) const {
+    if (index >= 0 && index < 100)
+        return this->ideas[index];
+    static const std::string empty = "";
+    return empty;
 }
